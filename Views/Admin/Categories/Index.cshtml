@@ -1,0 +1,29 @@
+﻿@model IEnumerable<NewsPortal.Models.Category>
+
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<h1>Categorías</h1>
+
+<p>
+    <a asp-action="Create">Crear Nueva Categoría</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Slug</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Slug</td>
+            </tr>
+        }
+    </tbody>
+</table>

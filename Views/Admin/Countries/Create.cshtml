@@ -1,0 +1,19 @@
+﻿@model NewsPortal.Models.Country
+
+@{
+    ViewData["Title"] = "Crear País";
+}
+
+<h1>Crear País</h1>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="IsoCode"></label>
+        <input asp-for="IsoCode" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>

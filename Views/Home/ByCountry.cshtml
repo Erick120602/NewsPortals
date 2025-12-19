@@ -1,0 +1,11 @@
+﻿@model IEnumerable<NewsPortal.Models.News>
+
+<h2>Noticias por País</h2>
+
+@foreach (var n in Model)
+{
+    <div class="card mb-2">
+        <h4>@n.Title</h4>
+        <p>@n.Summary</p>
+    </div>
+}

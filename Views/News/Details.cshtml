@@ -1,0 +1,20 @@
+﻿@model NewsPortal.Models.News
+
+<h2>@Model.Title</h2>
+
+@if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+{
+    <img src="@Model.CoverImageUrl" class="img-fluid mb-3" />
+}
+
+<p>@Model.Content</p>
+
+<p>
+    <strong>Categoría:</strong>
+    @(Model.Category != null ? Model.Category.Name : "Sin categoría")
+</p>
+
+<p>
+    <strong>País:</strong>
+    @(Model.Country != null ? Model.Country.Name : "Sin país")
+</p>

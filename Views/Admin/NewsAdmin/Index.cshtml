@@ -1,0 +1,40 @@
+﻿@model IEnumerable<NewsPortal.Models.News>
+
+@{
+    ViewData["Title"] = "Noticias";
+}
+
+<h1>Noticias</h1>
+
+<p>
+    <a asp-action="Create">Crear Noticia</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Categoría</th>
+            <th>País</th>
+            <th>Autor</th>
+            <th>Publicado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Category?.Name</td>
+                <td>@item.Country?.Name</td>
+                <td>@item.Author?.UserName</td>
+                <td>@item.IsPublished</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.NewsId">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.NewsId">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

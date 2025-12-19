@@ -1,0 +1,39 @@
+﻿@model IEnumerable<NewsPortal.Models.News>
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h2>Noticias</h2>
+<form method="get" asp-action="Index">
+    <div class="input-group mb-3">
+        <input type="text" name="term" class="form-control" placeholder="Buscar..." value="@ViewData["term"]" />
+        <button class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+<div class="row">
+    @foreach (var news in Model)
+    {
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">@news.Title</h5>
+                    <p class="card-text">@news.Summary</p>
+                    <a asp-controller="News" asp-action="Details" asp-route-slug="@news.Slug" class="btn btn-primary">Leer más</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<p>
+    Filtrar por país:
+    <a asp-action="ByCountry" asp-route-id="1">País 1</a> |
+    <a asp-action="ByCountry" asp-route-id="2">País 2</a>
+</p>
+
+<p>
+    Filtrar por categoría:
+    <a asp-action="ByCategory" asp-route-id="1">Cat 1</a> |
+    <a asp-action="ByCategory" asp-route-id="2">Cat 2</a>
+</p>

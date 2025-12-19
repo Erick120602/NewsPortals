@@ -1,0 +1,29 @@
+﻿@model IEnumerable<NewsPortal.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<h1>Usuarios</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.FirstName @user.LastName</td>
+                <td>
+                    <!-- Añadir acciones de edición/eliminación si quieres -->
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,40 @@
+﻿@model IEnumerable<NewsPortal.Models.News>
+
+<h2>Noticias</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Crear Noticia
+</a>
+
+@if (!Model.Any())
+{
+    <p>No hay noticias registradas.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Categoría</th>
+                <th>País</th>
+                <th>Publicado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var n in Model)
+            {
+                <tr>
+                    <td>@n.Title</td>
+                    <td>@n.Category?.Name</td>
+                    <td>@n.Country?.Name</td>
+                    <td>@(n.IsPublished ? "Sí" : "No")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@n.NewsId">Ver</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

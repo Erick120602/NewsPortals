@@ -1,0 +1,19 @@
+﻿@model NewsPortal.Models.Category
+
+@{
+    ViewData["Title"] = "Crear Categoría";
+}
+
+<h1>Crear Categoría</h1>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Slug"></label>
+        <input asp-for="Slug" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>

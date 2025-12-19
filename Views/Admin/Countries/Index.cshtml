@@ -1,0 +1,29 @@
+﻿@model IEnumerable<NewsPortal.Models.Country>
+
+@{
+    ViewData["Title"] = "Países";
+}
+
+<h1>Países</h1>
+
+<p>
+    <a asp-action="Create">Agregar País</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Código ISO</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.IsoCode</td>
+            </tr>
+        }
+    </tbody>
+</table>

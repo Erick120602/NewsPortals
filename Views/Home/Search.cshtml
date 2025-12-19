@@ -1,0 +1,18 @@
+﻿@model IEnumerable<NewsPortal.Models.News>
+
+<h2>Resultados de búsqueda</h2>
+
+@if (!Model.Any())
+{
+    <p>No se encontraron resultados</p>
+}
+else
+{
+    @foreach (var n in Model)
+    {
+        <div class="card mb-2">
+            <h4>@n.Title</h4>
+            <p>@n.Summary</p>
+        </div>
+    }
+}
